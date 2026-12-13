@@ -29,7 +29,7 @@ export function TodosPage() {
 
   return (
     <main>
-      <h1>TRASIG VERSION</h1>
+      <h1>Uppgifter (version 3)</h1>
       <form onSubmit={handleSubmit}>
         <label htmlFor="title">Ny uppgift</label>
         <input id="title" value={title} onChange={(event) => setTitle(event.target.value)} />
