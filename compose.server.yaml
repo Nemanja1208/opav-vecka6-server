@@ -1,4 +1,4 @@
-# compose.server.yaml (i repots rot). Måndag: servern bygger själv.
+# compose.server.yaml (i repots rot). Från tisdag: servern hämtar färdiga images.
 services:
   db:
     image: mcr.microsoft.com/mssql/server:2025-latest
@@ -20,7 +20,7 @@ services:
     restart: unless-stopped
 
   api:
-    build: ./backend
+    image: ghcr.io/nemanja1208/starter-api:${IMAGE_TAG:-latest}
     restart: unless-stopped
     environment:
       Database__Provider: SqlServer
@@ -36,10 +36,7 @@ services:
         condition: service_started
 
   web:
-    build:
-      context: ./frontend
-      args:
-        VITE_API_URL: ""     # tom: webbläsaren anropar samma adress som sidan kom ifrån
+    image: ghcr.io/nemanja1208/starter-web:${IMAGE_TAG:-latest}
     restart: unless-stopped
     depends_on:
       - api
