@@ -3,6 +3,13 @@
 #   Spår A: ditt domännamn, t.ex. sara-demo.duckdns.org  -> Caddy ordnar HTTPS själv
 #   Spår B: :80                                          -> bara HTTP, tunneln står för HTTPS
 {$SITE_ADDRESS} {
+	header {
+		# låt inte webbläsaren gissa filtyp
+		X-Content-Type-Options "nosniff"
+		# skicka inte med headern Server
+		-Server
+	}
+
 	# API:t och hälsokontrollen går till api-containern
 	handle /api/* {
 		reverse_proxy api:8080
