@@ -20,7 +20,7 @@ services:
     restart: unless-stopped
 
   api:
-    image: ghcr.io/nemanja1208/starter-api:${IMAGE_TAG:-latest}
+    image: ghcr.io/nemanja1208/vecka6-api:${IMAGE_TAG:-latest}
     restart: unless-stopped
     environment:
       Database__Provider: SqlServer
@@ -36,7 +36,7 @@ services:
         condition: service_started
 
   web:
-    image: ghcr.io/nemanja1208/starter-web:${IMAGE_TAG:-latest}
+    image: ghcr.io/nemanja1208/vecka6-web:${IMAGE_TAG:-latest}
     restart: unless-stopped
     depends_on:
       - api
